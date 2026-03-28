@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "CV": {
+      "title": "CV",
+      "description": "A CV document containing personal information, experience, education, skills, languages, and interests.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The unique ID of the user who owns the CV."
+        },
+        "data": {
+          "type": "object",
+          "description": "The CV content data.",
+          "properties": {
+            "fullName": { "type": "string" },
+            "jobTitle": { "type": "string" },
+            "email": { "type": "string" },
+            "phone": { "type": "string" },
+            "address": { "type": "string" },
+            "website": { "type": "string" },
+            "summary": { "type": "string" },
+            "experience": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "title": { "type": "string" },
+                  "company": { "type": "string" },
+                  "startDate": { "type": "string" },
+                  "endDate": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            },
+            "education": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "degree": { "type": "string" },
+                  "school": { "type": "string" },
+                  "startDate": { "type": "string" },
+                  "endDate": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            },
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "level": { "type": "number" }
+                }
+              }
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "level": { "type": "number" }
+                }
+              }
+            },
+            "interests": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "icon": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "theme": {
+          "type": "object",
+          "description": "Theme and style settings for the CV.",
+          "properties": {
+            "themeColor": { "type": "string" },
+            "headerStyle": { "type": "string" },
+            "sectionStyle": { "type": "string" },
+            "iconStyle": { "type": "string" },
+            "fontStyle": { "type": "string" },
+            "nameFontStyle": { "type": "string" },
+            "photoShape": { "type": "string" },
+            "photoUrl": { "type": "string" },
+            "contactOrder": { "type": "array", "items": { "type": "string" } },
+            "contactPositions": { "type": "object" }
+          }
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the CV was last updated."
+        }
+      },
+      "required": ["uid", "data", "theme"]
+    }
+  },
+  "firestore": {
+    "cvs/{uid}": {
+      "schema": "CV",
+      "description": "Collection of user CVs, keyed by user UID."
+    }
+  }
+}

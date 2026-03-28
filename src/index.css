@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Hanuman:wght@400;700&family=Kantumruy+Pro:wght@400;700&family=Suwannaphum:wght@400;700&family=Inter:wght@400;500;600;700&family=Moul&family=Bokor&family=Chenla&family=Fasthand&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cinzel:wght@400..900&family=Koulen&family=Bayon&family=Freehand&family=Metal&family=Odor+Mean+Chey&family=Preahvihear&family=Siemreap&family=Montserrat:wght@400;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&family=Oswald:wght@400;700&family=Raleway:wght@400;700&family=Merriweather:wght@400;700&display=swap');
+@import "tailwindcss";
+@import "react-quill-new/dist/quill.snow.css";
+
+@theme {
+  --font-sans: "Inter", "Battambang", "Hanuman", "Kantumruy Pro", "Suwannaphum", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom styles for React Quill to match user image */
+.quill {
+  background: white;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+.ql-toolbar.ql-snow {
+  border: none !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  background: #f8fafc;
+  padding: 8px !important;
+}
+.ql-container.ql-snow {
+  border: none !important;
+  font-family: inherit !important;
+  font-size: 0.875rem !important;
+}
+.ql-editor {
+  min-height: 100px;
+  padding: 12px !important;
+}
+.ql-editor.ql-blank::before {
+  font-style: normal !important;
+  color: #94a3b8 !important;
+  left: 12px !important;
+}
+
+/* Preview content styles for HTML */
+.html-content ul {
+  list-style-type: disc;
+  margin-left: 1.25rem;
+}
+.html-content ol {
+  list-style-type: decimal;
+  margin-left: 1.25rem;
+}
+.html-content p {
+  margin-bottom: 0.5rem;
+}
+.html-content strong {
+  font-weight: bold;
+}
+.html-content em {
+  font-style: italic;
+}
+.html-content u {
+  text-decoration: underline;
+}
+.html-content a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+@media print {
+  body {
+    background-color: white;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .cv-preview-container {
+    padding: 0 !important;
+    background-color: white !important;
+  }
+  .cv-preview {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+  }
+  @page {
+    margin: 0;
+    size: A4 portrait;
+  }
+}
+
+/* Custom Scrollbar for Sidebar */
+.sidebar-scroll {
+  scrollbar-gutter: stable;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #94a3b8; /* Slate 400 */
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background: #64748b; /* Slate 500 */
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Custom Scrollbar for CV Preview Paper */
+.cv-preview::-webkit-scrollbar {
+  width: 6px;
+}
+.cv-preview::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cv-preview::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+.cv-preview:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Scrollbar for CV Preview Area */
+.cv-preview-scroll {
+  scrollbar-gutter: stable;
+}
+.cv-preview-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.cv-preview-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+}
+.cv-preview-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.cv-preview-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Hide scrollbar for horizontal scrolling tabs */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

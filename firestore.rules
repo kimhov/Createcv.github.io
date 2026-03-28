@@ -1,0 +1,119 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: cvs
+    // Document ID: {uid}
+    // Fields:
+    //   - uid: string (required, immutable) - The unique ID of the user who owns the CV.
+    //   - data: map (required) - The CV content data.
+    //     - fullName: string
+    //     - jobTitle: string
+    //     - email: string
+    //     - phone: string
+    //     - address: string
+    //     - website: string
+    //     - summary: string
+    //     - experience: list
+    //     - education: list
+    //     - skills: list
+    //     - languages: list
+    //     - interests: list
+    //   - theme: map (required) - Theme and style settings for the CV.
+    //     - themeColor: string
+    //     - headerStyle: string
+    //     - sectionStyle: string
+    //     - iconStyle: string
+    //     - fontStyle: string
+    //     - nameFontStyle: string
+    //     - photoShape: string
+    //     - photoUrl: string
+    //     - contactOrder: list
+    //     - contactPositions: map
+    //   - updatedAt: timestamp (optional) - The timestamp when the CV was last updated.
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "kimhov2015@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidCV(data) {
+      return data.uid is string &&
+             data.data is map &&
+             data.theme is map &&
+             (data.updatedAt == null || data.updatedAt is timestamp) &&
+             // Enforce size limits
+             data.uid.size() < 128 &&
+             // Basic data validation
+             data.data.fullName is string && data.data.fullName.size() < 200 &&
+             data.data.jobTitle is string && data.data.jobTitle.size() < 200 &&
+             data.data.email is string && data.data.email.size() < 200 &&
+             data.data.phone is string && data.data.phone.size() < 50 &&
+             data.data.address is string && data.data.address.size() < 500 &&
+             data.data.website is string && data.data.website.size() < 500 &&
+             data.data.summary is string && data.data.summary.size() < 2000 &&
+             data.data.experience is list && data.data.experience.size() < 20 &&
+             data.data.education is list && data.data.education.size() < 20 &&
+             data.data.skills is list && data.data.skills.size() < 50 &&
+             data.data.languages is list && data.data.languages.size() < 20 &&
+             data.data.interests is list && data.data.interests.size() < 20 &&
+             // Theme validation
+             data.theme.themeColor is string && data.theme.themeColor.size() < 20 &&
+             data.theme.headerStyle is string && data.theme.headerStyle.size() < 50 &&
+             data.theme.sectionStyle is string && data.theme.sectionStyle.size() < 50 &&
+             data.theme.iconStyle is string && data.theme.iconStyle.size() < 50 &&
+             data.theme.fontStyle is string && data.theme.fontStyle.size() < 50 &&
+             data.theme.nameFontStyle is string && data.theme.nameFontStyle.size() < 50 &&
+             data.theme.photoShape is string && data.theme.photoShape.size() < 50 &&
+             (data.theme.photoUrl == null || (data.theme.photoUrl is string && data.theme.photoUrl.size() < 2000000)) && // 2MB limit for base64 photo
+             data.theme.contactOrder is list && data.theme.contactOrder.size() < 10 &&
+             data.theme.contactPositions is map;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /cvs/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && 
+                      hasRequiredFields(['uid', 'data', 'theme']) && 
+                      isValidCV(request.resource.data);
+      allow update: if isOwner(uid) && 
+                      isValidCV(request.resource.data) &&
+                      request.resource.data.uid == resource.data.uid; // uid is immutable
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+
+    // Default deny
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
